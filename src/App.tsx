@@ -12,6 +12,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Index from "./pages/Index";
 import ExplanationPage from "./pages/ExplanationPage";
+import Categories from "./pages/Categories";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -44,6 +45,13 @@ const explanationRoute = createTanStackRoute({
   component: ExplanationPage,
 })
 
+// Create categories route
+const categoriesRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/categories',
+  component: Categories,
+})
+
 // Create about route
 const aboutRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
@@ -62,6 +70,7 @@ const notFoundRoute = createTanStackRoute({
 const routeTree = rootRoute.addChildren([
   indexRoute, 
   explanationRoute, 
+  categoriesRoute,
   aboutRoute, 
   notFoundRoute
 ])

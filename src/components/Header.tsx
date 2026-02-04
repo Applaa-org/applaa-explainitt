@@ -23,7 +23,7 @@ export default function Header() {
             <span>Explore</span>
           </Link>
           <Link 
-            to="/" 
+            to="/categories" 
             className="text-gray-600 hover:text-orange-600 font-medium transition-colors flex items-center space-x-1"
           >
             <BookOpen className="w-4 h-4" />

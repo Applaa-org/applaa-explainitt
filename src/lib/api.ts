@@ -8,11 +8,9 @@ export async function getConcepts(): Promise<Concept[]> {
 export async function getConceptById(id: string): Promise<Concept | undefined> {
   await new Promise(resolve => setTimeout(resolve, 300));
   
-  // Check if it's a static concept
   const staticConcept = concepts.find(c => c.id === id);
   if (staticConcept) return staticConcept;
 
-  // If not found, simulate an AI generated explanation for the ID (which is the topic name)
   const topicName = id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   
   return {
@@ -38,7 +36,6 @@ export async function searchConcepts(query: string): Promise<Concept[]> {
     c.category.toLowerCase().includes(lowerQuery)
   );
 
-  // If no results found, return a "Dynamic" result option
   if (filtered.length === 0 && query.length > 2) {
     return [{
       id: query.toLowerCase().replace(/\s+/g, '-'),
@@ -54,4 +51,15 @@ export async function searchConcepts(query: string): Promise<Concept[]> {
   }
 
   return filtered;
+}
+
+export async function getCategories(): Promise<string[]> {
+  await new Promise(resolve => setTimeout(resolve, 300));
+  const categories = concepts.map(c => c.category);
+  return Array.from(new Set(categories)).sort();
+}
+
+export async function getConceptsByCategory(category: string): Promise<Concept[]> {
+  await new Promise(resolve => setTimeout(resolve, 400));
+  return concepts.filter(c => c.category === category);
 }
