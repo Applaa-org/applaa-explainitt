@@ -11,6 +11,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Index from "./pages/Index";
+import ExplanationPage from "./pages/ExplanationPage";
+import About from "./pages/About";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -34,14 +37,39 @@ const indexRoute = createTanStackRoute({
   component: Index,
 })
 
-// Create route tree
-const routeTree = rootRoute.addChildren([indexRoute])
+// Create explanation route
+const explanationRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/explain/$id',
+  component: ExplanationPage,
+})
 
-// Create router with proper TypeScript configuration
+// Create about route
+const aboutRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/about',
+  component: About,
+})
+
+// Create not found route
+const notFoundRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '*',
+  component: NotFound,
+})
+
+// Create route tree
+const routeTree = rootRoute.addChildren([
+  indexRoute, 
+  explanationRoute, 
+  aboutRoute, 
+  notFoundRoute
+])
+
+// Create router
 const router = createRouter({ 
   routeTree,
-  defaultPreload: 'intent' as const,
-  defaultPreloadStaleTime: 0,
+  defaultPreload: 'intent',
 })
 
 // Register router for type safety
@@ -54,4 +82,3 @@ declare module '@tanstack/react-router' {
 const App = () => <RouterProvider router={router} />
 
 export default App;
-
