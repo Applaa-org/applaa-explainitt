@@ -32,6 +32,36 @@ export const concepts: Concept[] = [
     difficulty: 'Easy'
   },
   {
+    id: 'light',
+    title: 'Light',
+    category: 'Physics',
+    summary: 'A form of energy that lets us see the world.',
+    explanation: 'Light is made of tiny packets of energy called photons. It travels in straight lines until it hits something. When light bounces off an object and enters your eyes, your brain turns that signal into a picture. Without light, everything would be pitch black because there would be nothing for your eyes to "catch"!',
+    example: 'Think of a flashlight in a dark room. You can see the beam of light traveling straight. When it hits a wall, the light bounces back to your eyes, and you see the wall.',
+    icon: 'Sun',
+    difficulty: 'Easy'
+  },
+  {
+    id: 'waves',
+    title: 'Waves',
+    category: 'Physics',
+    summary: 'Rhythmic patterns that carry energy from one place to another.',
+    explanation: 'Waves are like a "wiggle" that travels. They don\'t actually move matter (like water or air) across long distances; they just move the *energy*. Imagine a line of people doing "The Wave" at a stadium. Each person just stands up and sits down, but the wave itself travels all the way around the stadium!',
+    example: 'When you drop a pebble in a pond, you see circles moving outward. The water molecules are just bobbing up and down, but the energy from the pebble is traveling across the surface in a wave.',
+    icon: 'Waves',
+    difficulty: 'Medium'
+  },
+  {
+    id: 'speed-of-light',
+    title: 'Speed of Light',
+    category: 'Physics',
+    summary: 'The fastest speed anything in the universe can travel.',
+    explanation: 'The speed of light is the ultimate speed limit. It travels at about 300,000 kilometers per second! That is so fast that light could travel around the entire Earth seven times in just one second. Because it\'s so fast, we usually don\'t notice the time it takes for light to reach us from a lamp across the room.',
+    example: 'The Sun is very far away. Even though light is incredibly fast, it still takes about 8 minutes for sunlight to reach Earth. So, when you look at the Sun, you are actually seeing what it looked like 8 minutes ago!',
+    icon: 'Zap',
+    difficulty: 'Hard'
+  },
+  {
     id: 'decimals',
     title: 'Decimals',
     category: 'Math',
