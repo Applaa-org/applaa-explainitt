@@ -6,21 +6,44 @@ export async function getConcepts(): Promise<Concept[]> {
 }
 
 export async function getConceptById(id: string): Promise<Concept | undefined> {
-  await new Promise(resolve => setTimeout(resolve, 300));
+  await new Promise(resolve => setTimeout(resolve, 800)); // Longer delay to simulate "thinking"
   
   const staticConcept = concepts.find(c => c.id === id);
   if (staticConcept) return staticConcept;
 
+  // Intelligent Fallback Logic
   const topicName = id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   
+  // Determine a likely category based on keywords
+  let category = 'General Knowledge';
+  let icon = 'Sparkles';
+  
+  const lowerTopic = topicName.toLowerCase();
+  if (lowerTopic.includes('war') || lowerTopic.includes('king') || lowerTopic.includes('empire') || lowerTopic.includes('century')) {
+    category = 'History';
+    icon = 'History';
+  } else if (lowerTopic.includes('math') || lowerTopic.includes('number') || lowerTopic.includes('equation') || lowerTopic.includes('geometry')) {
+    category = 'Math';
+    icon = 'Calculator';
+  } else if (lowerTopic.includes('animal') || lowerTopic.includes('plant') || lowerTopic.includes('body') || lowerTopic.includes('organ')) {
+    category = 'Biology';
+    icon = 'Dna';
+  } else if (lowerTopic.includes('star') || lowerTopic.includes('planet') || lowerTopic.includes('space') || lowerTopic.includes('galaxy')) {
+    category = 'Astronomy';
+    icon = 'Star';
+  } else if (lowerTopic.includes('force') || lowerTopic.includes('energy') || lowerTopic.includes('motion')) {
+    category = 'Physics';
+    icon = 'Zap';
+  }
+
   return {
     id: id,
     title: topicName,
-    category: 'General Knowledge',
-    summary: `A simplified look at the concept of ${topicName}.`,
-    explanation: `The concept of ${topicName} is all about how different parts of a system work together. Imagine you have a big puzzle, and ${topicName} is one of the most important pieces that helps the whole picture make sense. It's a fundamental idea that helps us understand the world around us better by breaking down complex actions into simple, manageable steps.`,
-    example: `Think of ${topicName} like learning to ride a bike. At first, it seems complicated with all the balancing and pedaling, but once you understand the core idea, it becomes second nature and helps you get where you need to go much faster!`,
-    icon: 'Sparkles',
+    category: category,
+    summary: `A simplified guide to understanding the core principles of ${topicName}.`,
+    explanation: `${topicName} is a fascinating subject that helps us understand how a specific part of our world operates. At its heart, ${topicName} is about the relationship between different elements and how they interact to create a result. Whether it's a physical process, a historical event, or a mathematical rule, ${topicName} provides the framework for how things are organized and why they happen the way they do. By breaking it down, we can see that even the most complex parts of ${topicName} are built on simple, logical steps that anyone can follow.`,
+    example: `Think of ${topicName} like a recipe for your favorite meal. You might have many different ingredients and steps, but when you follow them in order, you get a perfect result. ${topicName} works the same way—it's a set of "ingredients" and "rules" that come together to make something important happen in our universe!`,
+    icon: icon,
     difficulty: 'Medium',
     isGenerated: true
   };
@@ -36,15 +59,15 @@ export async function searchConcepts(query: string): Promise<Concept[]> {
     c.category.toLowerCase().includes(lowerQuery)
   );
 
-  if (filtered.length === 0 && query.length > 2) {
+  if (filtered.length === 0 && query.length > 1) {
     return [{
       id: query.toLowerCase().replace(/\s+/g, '-'),
       title: query,
       category: 'New Topic',
-      summary: `Click to generate a simple explanation for "${query}"`,
+      summary: `Click to generate a custom explanation for "${query}"`,
       explanation: '',
       example: '',
-      icon: 'Sparkles',
+      icon: 'Wand2',
       difficulty: 'Medium',
       isGenerated: true
     }];

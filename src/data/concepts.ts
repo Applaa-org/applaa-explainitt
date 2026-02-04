@@ -11,16 +11,39 @@ export interface Concept {
 }
 
 export const concepts: Concept[] = [
+  // SCIENCE & BIOLOGY
   {
     id: 'photosynthesis',
     title: 'Photosynthesis',
-    category: 'Science',
+    category: 'Biology',
     summary: 'How plants make their own food using sunlight.',
     explanation: 'Imagine plants are like tiny chefs. They take sunlight, water from the ground, and a gas called carbon dioxide from the air. Inside their leaves, they mix these ingredients together to make a type of sugar that helps them grow. While they are cooking, they also release oxygen, which is the air we breathe!',
     example: 'Think of a solar-powered toy car. The sun gives it energy to move. A plant is like that car, but instead of moving, it uses the sun\'s energy to build its own body.',
     icon: 'Leaf',
     difficulty: 'Easy'
   },
+  {
+    id: 'cells',
+    title: 'Cells',
+    category: 'Biology',
+    summary: 'The tiny "rooms" that make up every living thing.',
+    explanation: 'Cells are the basic building blocks of life. Every living thing, from a giant whale to a tiny blade of grass, is made of cells. Some creatures are just one single cell, while humans have trillions! Inside each cell are even smaller parts called organelles that do specific jobs, like making energy or cleaning up waste.',
+    example: 'Think of a house made of bricks. Each brick is like a cell. On its own, it\'s small, but when you put millions of them together in the right way, you get a whole building!',
+    icon: 'Microscope',
+    difficulty: 'Medium'
+  },
+  {
+    id: 'dna',
+    title: 'DNA',
+    category: 'Biology',
+    summary: 'The instruction manual for your body.',
+    explanation: 'DNA is a long, spiraling molecule found inside your cells. It contains a special code that tells your body how to grow and function. It decides things like your eye color, how tall you\'ll be, and even if you can roll your tongue! It\'s like a giant recipe book that makes you, YOU.',
+    example: 'Imagine a set of blueprints for a LEGO castle. The blueprints tell you exactly where every piece goes so the castle looks right. DNA is the blueprint for your entire body.',
+    icon: 'Dna',
+    difficulty: 'Hard'
+  },
+
+  // PHYSICS
   {
     id: 'gravity',
     title: 'Gravity',
@@ -42,16 +65,6 @@ export const concepts: Concept[] = [
     difficulty: 'Easy'
   },
   {
-    id: 'waves',
-    title: 'Waves',
-    category: 'Physics',
-    summary: 'Rhythmic patterns that carry energy from one place to another.',
-    explanation: 'Waves are like a "wiggle" that travels. They don\'t actually move matter (like water or air) across long distances; they just move the *energy*. Imagine a line of people doing "The Wave" at a stadium. Each person just stands up and sits down, but the wave itself travels all the way around the stadium!',
-    example: 'When you drop a pebble in a pond, you see circles moving outward. The water molecules are just bobbing up and down, but the energy from the pebble is traveling across the surface in a wave.',
-    icon: 'Waves',
-    difficulty: 'Medium'
-  },
-  {
     id: 'speed-of-light',
     title: 'Speed of Light',
     category: 'Physics',
@@ -61,6 +74,30 @@ export const concepts: Concept[] = [
     icon: 'Zap',
     difficulty: 'Hard'
   },
+
+  // CHEMISTRY
+  {
+    id: 'periodic-table',
+    title: 'Periodic Table',
+    category: 'Chemistry',
+    summary: 'A map of all the different types of atoms in the universe.',
+    explanation: 'The Periodic Table is like a giant library for elements. Each element is a different kind of atom, like Oxygen, Gold, or Iron. The table organizes them by how heavy they are and how they behave. Elements in the same column usually act like "cousins" and have similar personalities!',
+    example: 'Think of a grocery store. All the fruits are in one section, and all the vegetables are in another. The Periodic Table does the same thing for the building blocks of the universe.',
+    icon: 'Table',
+    difficulty: 'Medium'
+  },
+  {
+    id: 'molecules',
+    title: 'Molecules',
+    category: 'Chemistry',
+    summary: 'Groups of atoms stuck together.',
+    explanation: 'Atoms are like single LEGO bricks, but molecules are what you get when you snap those bricks together. When two or more atoms join up, they form a molecule. These molecules can be simple (like two oxygen atoms) or very complex (like the ones in your food).',
+    example: 'Water is a molecule! It is made of two Hydrogen atoms and one Oxygen atom stuck together. We call it H2O.',
+    icon: 'Component',
+    difficulty: 'Easy'
+  },
+
+  // MATH
   {
     id: 'decimals',
     title: 'Decimals',
@@ -72,16 +109,6 @@ export const concepts: Concept[] = [
     difficulty: 'Easy'
   },
   {
-    id: 'acceleration',
-    title: 'Acceleration',
-    category: 'Physics',
-    summary: 'How quickly something changes its speed or direction.',
-    explanation: 'Acceleration isn\'t just going fast; it\'s the act of *changing* how fast you are going. If you are standing still and start running, you are accelerating. If you are running and slow down to a walk, that\'s also a type of acceleration (sometimes called deceleration). Even turning a corner on your bike is acceleration because you changed direction!',
-    example: 'Imagine you are on a slide. At the very top, you aren\'t moving. As soon as you push off, you start going faster and faster until you hit the bottom. That "getting faster" part is acceleration.',
-    icon: 'Zap',
-    difficulty: 'Medium'
-  },
-  {
     id: 'fractions',
     title: 'Fractions',
     category: 'Math',
@@ -91,15 +118,17 @@ export const concepts: Concept[] = [
     icon: 'Divide',
     difficulty: 'Easy'
   },
+
+  // HISTORY & SOCIAL STUDIES
   {
-    id: 'water-cycle',
-    title: 'The Water Cycle',
-    category: 'Science',
-    summary: 'The journey water takes as it moves from the ground to the sky and back.',
-    explanation: 'Water is always moving! The sun heats up water in oceans and lakes, turning it into invisible gas (evaporation). This gas rises, cools down, and turns into clouds (condensation). When the clouds get too heavy, the water falls back down as rain or snow (precipitation). Then it starts all over again!',
-    example: 'After a rainstorm, you might see a puddle on the sidewalk. A few hours later, the puddle is gone. The sun turned that water into gas, starting its journey back to the clouds.',
-    icon: 'CloudRain',
-    difficulty: 'Easy'
+    id: 'ancient-egypt',
+    title: 'Ancient Egypt',
+    category: 'History',
+    summary: 'A powerful civilization that lived along the Nile River thousands of years ago.',
+    explanation: 'Ancient Egypt was famous for its giant pyramids, mysterious mummies, and a special kind of picture-writing called hieroglyphics. They lived in the desert but became very successful because the Nile River flooded every year, leaving behind rich soil for farming. They were ruled by kings called Pharaohs.',
+    example: 'The Great Pyramid of Giza is so big it was the tallest building in the world for over 3,000 years! It was built as a tomb for a Pharaoh.',
+    icon: 'Pyramid',
+    difficulty: 'Medium'
   },
   {
     id: 'democracy',
@@ -109,16 +138,6 @@ export const concepts: Concept[] = [
     explanation: 'Democracy comes from Greek words meaning "rule by the people." Instead of one person making all the rules (like a king), everyone gets a say. People vote for representatives who they think will make the best decisions for the whole community. It\'s like a giant team where everyone helps decide the game plan.',
     example: 'If your class is deciding which movie to watch and everyone votes, and the movie with the most votes wins—that is a small version of democracy in action!',
     icon: 'Users',
-    difficulty: 'Medium'
-  },
-  {
-    id: 'atoms',
-    title: 'Atoms',
-    category: 'Science',
-    summary: 'The tiny building blocks that make up everything in the universe.',
-    explanation: 'Everything you see—your desk, your dog, even you—is made of billions of tiny particles called atoms. They are so small you can\'t see them even with a regular microscope. Atoms are made of even smaller parts called protons, neutrons, and electrons. Different types of atoms make up different elements, like oxygen or gold.',
-    example: 'Think of LEGO bricks. You can use different types of bricks to build a castle, a car, or a plane. Atoms are like nature\'s LEGO bricks!',
-    icon: 'Atom',
     difficulty: 'Medium'
   }
 ];
