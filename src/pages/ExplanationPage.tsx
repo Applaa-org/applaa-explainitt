@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import { MadeWithApplaa } from '@/components/made-with-applaa';
 import * as Icons from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Lightbulb, Sparkles, AlertCircle } from 'lucide-react';
+import { ChevronLeft, Lightbulb, Sparkles, AlertCircle, Wand2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ExplanationPage() {
@@ -16,6 +16,7 @@ export default function ExplanationPage() {
 
   useEffect(() => {
     async function load() {
+      setLoading(true);
       const data = await getConceptById(id);
       setConcept(data || null);
       setLoading(false);
@@ -28,9 +29,14 @@ export default function ExplanationPage() {
       <div className="min-h-screen bg-gray-50">
         <Header />
         <div className="container mx-auto px-4 py-12 max-w-4xl">
-          <Skeleton className="h-8 w-32 mb-8" />
-          <Skeleton className="h-12 w-64 mb-4" />
-          <Skeleton className="h-64 w-full rounded-2xl" />
+          <div className="flex items-center space-x-2 mb-8">
+            <Skeleton className="h-6 w-24" />
+          </div>
+          <Skeleton className="h-64 w-full rounded-3xl mb-8" />
+          <div className="space-y-4">
+            <Skeleton className="h-8 w-1/2" />
+            <Skeleton className="h-32 w-full" />
+          </div>
         </div>
       </div>
     );
@@ -68,19 +74,27 @@ export default function ExplanationPage() {
         </Link>
 
         <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
-          <div className="bg-gradient-to-r from-orange-500 to-yellow-500 p-8 md:p-12 text-white">
-            <div className="flex items-center space-x-4 mb-4">
-              <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl">
-                <IconComponent className="w-8 h-8" />
+          <div className={`p-8 md:p-12 text-white ${concept.isGenerated ? 'bg-gradient-to-r from-purple-600 to-blue-600' : 'bg-gradient-to-r from-orange-500 to-yellow-500'}`}>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl">
+                  <IconComponent className="w-8 h-8" />
+                </div>
+                <div>
+                  <p className="text-white/80 font-medium uppercase tracking-widest text-sm">
+                    {concept.category} • {concept.difficulty}
+                  </p>
+                  <h1 className="text-4xl md:text-5xl font-bold">{concept.title}</h1>
+                </div>
               </div>
-              <div>
-                <p className="text-orange-100 font-medium uppercase tracking-widest text-sm">
-                  {concept.category} • {concept.difficulty}
-                </p>
-                <h1 className="text-4xl md:text-5xl font-bold">{concept.title}</h1>
-              </div>
+              {concept.isGenerated && (
+                <div className="hidden md:flex items-center space-x-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">
+                  <Wand2 className="w-3 h-3" />
+                  <span>AI GENERATED</span>
+                </div>
+              )}
             </div>
-            <p className="text-xl text-orange-50 opacity-90 max-w-2xl">
+            <p className="text-xl text-white/90 max-w-2xl">
               {concept.summary}
             </p>
           </div>
@@ -118,7 +132,9 @@ export default function ExplanationPage() {
               <div className="bg-gray-50 p-6 rounded-xl flex items-start space-x-4">
                 <AlertCircle className="w-6 h-6 text-gray-400 flex-shrink-0 mt-1" />
                 <p className="text-sm text-gray-500 italic">
-                  Remember: This is a simplified explanation to help you understand the core idea. Your teacher might use more specific scientific or technical terms in class!
+                  {concept.isGenerated 
+                    ? "This explanation was automatically generated to help you understand the core idea. Always verify complex topics with your teacher or textbook."
+                    : "Remember: This is a simplified explanation to help you understand the core idea. Your teacher might use more specific scientific or technical terms in class!"}
                 </p>
               </div>
             </div>

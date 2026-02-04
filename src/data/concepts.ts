@@ -7,6 +7,7 @@ export interface Concept {
   example: string;
   icon: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
+  isGenerated?: boolean;
 }
 
 export const concepts: Concept[] = [
@@ -29,6 +30,26 @@ export const concepts: Concept[] = [
     example: 'If you drop a ball, it falls to the ground. That\'s gravity pulling it. If you were on the Moon, which is smaller than Earth, you could jump much higher because the Moon\'s gravity is weaker.',
     icon: 'Globe',
     difficulty: 'Easy'
+  },
+  {
+    id: 'decimals',
+    title: 'Decimals',
+    category: 'Math',
+    summary: 'Numbers that represent parts of a whole, using a dot.',
+    explanation: 'Decimals are like a secret code for parts of a number. The dot (decimal point) is like a fence. Everything to the left of the fence is a whole number (like 1, 2, 3). Everything to the right of the fence is a tiny piece of a number. It\'s a way to be very precise when a whole number isn\'t enough.',
+    example: 'Think of money! $1.50 means you have one whole dollar and 50 cents (which is half of another dollar). The ".50" tells you exactly how much of that next dollar you have.',
+    icon: 'Hash',
+    difficulty: 'Easy'
+  },
+  {
+    id: 'acceleration',
+    title: 'Acceleration',
+    category: 'Physics',
+    summary: 'How quickly something changes its speed or direction.',
+    explanation: 'Acceleration isn\'t just going fast; it\'s the act of *changing* how fast you are going. If you are standing still and start running, you are accelerating. If you are running and slow down to a walk, that\'s also a type of acceleration (sometimes called deceleration). Even turning a corner on your bike is acceleration because you changed direction!',
+    example: 'Imagine you are on a slide. At the very top, you aren\'t moving. As soon as you push off, you start going faster and faster until you hit the bottom. That "getting faster" part is acceleration.',
+    icon: 'Zap',
+    difficulty: 'Medium'
   },
   {
     id: 'fractions',
@@ -68,26 +89,6 @@ export const concepts: Concept[] = [
     explanation: 'Everything you see—your desk, your dog, even you—is made of billions of tiny particles called atoms. They are so small you can\'t see them even with a regular microscope. Atoms are made of even smaller parts called protons, neutrons, and electrons. Different types of atoms make up different elements, like oxygen or gold.',
     example: 'Think of LEGO bricks. You can use different types of bricks to build a castle, a car, or a plane. Atoms are like nature\'s LEGO bricks!',
     icon: 'Atom',
-    difficulty: 'Medium'
-  },
-  {
-    id: 'metaphor',
-    title: 'Metaphor',
-    category: 'English',
-    summary: 'Comparing two things by saying one thing IS the other.',
-    explanation: 'A metaphor is a shortcut for your brain. Instead of saying "He is very brave like a lion," you just say "He is a lion." It helps the reader understand a feeling or a trait by connecting it to something they already know well. It\'s not literally true, but it paints a strong picture in your mind.',
-    example: '"The snow was a white blanket." The snow isn\'t actually a blanket you sleep with, but it covers the ground in the same soft, warm-looking way.',
-    icon: 'BookOpen',
-    difficulty: 'Medium'
-  },
-  {
-    id: 'ecosystem',
-    title: 'Ecosystem',
-    category: 'Science',
-    summary: 'A community of living things and their environment working together.',
-    explanation: 'An ecosystem is like a big, busy neighborhood where everyone has a job. Plants, animals, insects, and even the soil and weather all depend on each other. If one part changes, it affects everyone else. For example, if there are no bees, flowers can\'t grow, and if there are no flowers, some animals won\'t have food.',
-    example: 'A small pond is an ecosystem. The fish eat the bugs, the frogs sit on the lily pads, and the plants get energy from the sun and nutrients from the water. They all need each other to stay healthy.',
-    icon: 'Trees',
     difficulty: 'Medium'
   }
 ];
