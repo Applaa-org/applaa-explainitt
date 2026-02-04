@@ -11,7 +11,7 @@ export interface Concept {
 }
 
 export const concepts: Concept[] = [
-  // PHYSICS & SCIENCE
+  // PHYSICS & SPACE
   {
     id: 'speed-of-sound',
     title: 'Speed of Sound',
@@ -33,99 +33,109 @@ export const concepts: Concept[] = [
     difficulty: 'Medium'
   },
   {
-    id: 'light',
-    title: 'Light',
-    category: 'Physics',
-    summary: 'A form of energy that lets us see the world.',
-    explanation: 'Light is made of tiny packets of energy called photons. It travels in straight lines until it hits something. When light bounces off an object and enters your eyes, your brain turns that signal into a picture. Without light, everything would be pitch black because there would be nothing for your eyes to "catch"!',
-    example: 'Think of a flashlight in a dark room. You can see the beam of light traveling straight. When it hits a wall, the light bounces back to your eyes, and you see the wall.',
-    icon: 'Sun',
+    id: 'space',
+    title: 'Space',
+    category: 'Astronomy',
+    summary: 'The vast, mostly empty area outside Earth\'s atmosphere.',
+    explanation: 'Space is the giant "room" that holds everything in the universe—stars, planets, galaxies, and even us! It is mostly a vacuum, which means there is no air to breathe and no sound can travel. It is so big that we measure distances in "light-years," which is how far light travels in a whole year.',
+    example: 'Imagine a giant, dark ocean with no water. The stars and planets are like tiny islands floating in that ocean, very far apart from each other.',
+    icon: 'Telescope',
+    difficulty: 'Medium'
+  },
+  {
+    id: 'planets',
+    title: 'Planets',
+    category: 'Astronomy',
+    summary: 'Large, round objects that orbit a star like our Sun.',
+    explanation: 'Planets are giant balls of rock or gas that travel in circles (orbits) around a star. To be a planet, an object must be big enough for gravity to pull it into a round shape and it must have cleared its path of other big objects. In our solar system, we have 8 planets, ranging from tiny Mercury to giant Jupiter.',
+    example: 'Think of the Sun as a campfire and the planets as people sitting in circles around it. Some are close and hot (like Mercury), while others are far away and cold (like Neptune).',
+    icon: 'Orbit',
+    difficulty: 'Easy'
+  },
+
+  // MATTER & CHEMISTRY
+  {
+    id: 'matter',
+    title: 'Matter',
+    category: 'Chemistry',
+    summary: 'Anything that takes up space and has weight.',
+    explanation: 'Matter is the "stuff" that everything is made of. If you can touch it, see it, or even smell it, it\'s probably matter! Matter is made of tiny particles called atoms. Even though some matter (like air) is hard to see, it still takes up space and has weight.',
+    example: 'A heavy bowling ball is made of a lot of matter packed tightly together. A balloon is filled with air, which is also matter, just spread out much thinner.',
+    icon: 'Box',
     difficulty: 'Easy'
   },
   {
-    id: 'speed-of-light',
-    title: 'Speed of Light',
-    category: 'Physics',
-    summary: 'The fastest speed anything in the universe can travel.',
-    explanation: 'The speed of light is the ultimate speed limit. It travels at about 300,000 kilometers per second! That is so fast that light could travel around the entire Earth seven times in just one second. Because it\'s so fast, we usually don\'t notice the time it takes for light to reach us from a lamp across the room.',
-    example: 'The Sun is very far away. Even though light is incredibly fast, it still takes about 8 minutes for sunlight to reach Earth. So, when you look at the Sun, you are actually seeing what it looked like 8 minutes ago!',
-    icon: 'Zap',
-    difficulty: 'Hard'
-  },
-  {
-    id: 'gravity',
-    title: 'Gravity',
-    category: 'Physics',
-    summary: 'The invisible force that pulls objects toward each other.',
-    explanation: 'Gravity is like an invisible magnet that every object has. The bigger the object, the stronger its pull. Because the Earth is so huge, it pulls everything toward its center. This is why things fall down when you drop them and why we don\'t float away into space!',
-    example: 'If you drop a ball, it falls to the ground. That\'s gravity pulling it. If you were on the Moon, which is smaller than Earth, you could jump much higher because the Moon\'s gravity is weaker.',
-    icon: 'Globe',
+    id: 'states-of-matter',
+    title: 'States of Matter',
+    category: 'Chemistry',
+    summary: 'The different forms matter can take: Solid, Liquid, and Gas.',
+    explanation: 'Matter can change its "look" depending on how much energy (heat) it has. Solids have a fixed shape (like a rock). Liquids flow and take the shape of their container (like water). Gases spread out to fill any space they are in (like steam). There is even a fourth state called Plasma, which is found in stars!',
+    example: 'Think of an ice cube. When it\'s frozen, it\'s a Solid. When it melts, it becomes a Liquid (water). When you boil it, it turns into a Gas (steam). It\'s all the same stuff, just in different states!',
+    icon: 'Thermometer',
     difficulty: 'Easy'
   },
 
   // BIOLOGY
   {
-    id: 'photosynthesis',
-    title: 'Photosynthesis',
+    id: 'ecosystems',
+    title: 'Ecosystems',
     category: 'Biology',
-    summary: 'How plants make their own food using sunlight.',
-    explanation: 'Imagine plants are like tiny chefs. They take sunlight, water from the ground, and a gas called carbon dioxide from the air. Inside their leaves, they mix these ingredients together to make a type of sugar that helps them grow. While they are cooking, they also release oxygen, which is the air we breathe!',
-    example: 'Think of a solar-powered toy car. The sun gives it energy to move. A plant is like that car, but instead of moving, it uses the sun\'s energy to build its own body.',
-    icon: 'Leaf',
-    difficulty: 'Easy'
+    summary: 'A community of living things and their environment working together.',
+    explanation: 'An ecosystem is like a giant neighborhood where plants, animals, and even tiny bacteria live together and help each other survive. They also use non-living things like sunlight, water, and soil. Everything in an ecosystem is connected—if one part changes, it affects everyone else.',
+    example: 'In a forest ecosystem, the trees provide homes for birds, the birds eat insects, and the insects help break down old leaves to make the soil healthy for the trees to grow.',
+    icon: 'Trees',
+    difficulty: 'Medium'
   },
   {
-    id: 'cells',
-    title: 'Cells',
+    id: 'nervous-system',
+    title: 'Nervous System',
     category: 'Biology',
-    summary: 'The tiny "rooms" that make up every living thing.',
-    explanation: 'Cells are the basic building blocks of life. Every living thing, from a giant whale to a tiny blade of grass, is made of cells. Some creatures are just one single cell, while humans have trillions! Inside each cell are even smaller parts called organelles that do specific jobs, like making energy or cleaning up waste.',
-    example: 'Think of a house made of bricks. Each brick is like a cell. On its own, it\'s small, but when you put millions of them together in the right way, you get a whole building!',
-    icon: 'Microscope',
-    difficulty: 'Medium'
+    summary: 'The body\'s communication network that sends messages to and from the brain.',
+    explanation: 'The nervous system is like the high-speed internet of your body. It includes your brain, spinal cord, and billions of nerves. It tells your muscles to move, lets you feel pain, and helps you think. It works so fast that you don\'t even have to think about most of the messages it sends!',
+    example: 'If you touch a hot stove, your nerves send a "HOT!" message to your brain instantly. Your brain then sends a message back to your hand saying "MOVE NOW!" before you even realize what happened.',
+    icon: 'Zap',
+    difficulty: 'Hard'
   },
 
   // MATH
   {
-    id: 'fractions',
-    title: 'Fractions',
+    id: 'area',
+    title: 'Area',
     category: 'Math',
-    summary: 'A way to describe parts of a whole thing.',
-    explanation: 'Fractions are just a way of saying "I have some pieces of something, but not the whole thing." A fraction has two numbers: the bottom number (denominator) tells you how many equal pieces the whole thing was cut into, and the top number (numerator) tells you how many of those pieces you actually have.',
-    example: 'Imagine a pizza cut into 8 slices. If you eat 3 slices, you have eaten 3/8 of the pizza. The "8" is the total slices, and the "3" is what you ate.',
-    icon: 'Divide',
+    summary: 'The amount of space inside a flat shape.',
+    explanation: 'Area is a way to measure how much "surface" a shape covers. We measure it in square units (like square inches or square meters). To find the area of a rectangle, you just multiply the length by the width.',
+    example: 'If you want to buy a rug for your room, you need to know the area of the floor so you know how big the rug should be.',
+    icon: 'Square',
     difficulty: 'Easy'
   },
   {
-    id: 'decimals',
-    title: 'Decimals',
+    id: 'perimeter',
+    title: 'Perimeter',
     category: 'Math',
-    summary: 'Numbers that represent parts of a whole, using a dot.',
-    explanation: 'Decimals are like a secret code for parts of a number. The dot (decimal point) is like a fence. Everything to the left of the fence is a whole number (like 1, 2, 3). Everything to the right of the fence is a tiny piece of a number. It\'s a way to be very precise when a whole number isn\'t enough.',
-    example: 'Think of money! $1.50 means you have one whole dollar and 50 cents (which is half of another dollar). The ".50" tells you exactly how much of that next dollar you have.',
-    icon: 'Hash',
+    summary: 'The total distance around the outside of a shape.',
+    explanation: 'Perimeter is like the "fence" around a shape. To find it, you just add up the lengths of all the sides. While area tells you how much space is *inside*, perimeter tells you how long the *edge* is.',
+    example: 'If you are building a fence for a garden, the length of the fence you need is the perimeter of the garden.',
+    icon: 'Maximize',
     difficulty: 'Easy'
   },
-
-  // HISTORY
   {
-    id: 'ancient-egypt',
-    title: 'Ancient Egypt',
-    category: 'History',
-    summary: 'A powerful civilization that lived along the Nile River thousands of years ago.',
-    explanation: 'Ancient Egypt was famous for its giant pyramids, mysterious mummies, and a special kind of picture-writing called hieroglyphics. They lived in the desert but became very successful because the Nile River flooded every year, leaving behind rich soil for farming. They were ruled by kings called Pharaohs.',
-    example: 'The Great Pyramid of Giza is so big it was the tallest building in the world for over 3,000 years! It was built as a tomb for a Pharaoh.',
-    icon: 'Pyramid',
-    difficulty: 'Medium'
+    id: 'trigonometry',
+    title: 'Trigonometry',
+    category: 'Math',
+    summary: 'The study of how the sides and angles of triangles relate to each other.',
+    explanation: 'Trigonometry (or "Trig") is a special kind of math that uses triangles to solve problems. It uses rules like Sine, Cosine, and Tangent to figure out how long a side is if you know the angle, or what the angle is if you know the sides. It\'s used in everything from building bridges to navigating ships.',
+    example: 'Imagine you want to know how tall a tree is, but you can\'t climb it. If you know how long its shadow is and the angle of the sun, you can use trigonometry to calculate the height exactly!',
+    icon: 'Triangle',
+    difficulty: 'Hard'
   },
   {
-    id: 'democracy',
-    title: 'Democracy',
-    category: 'Social Studies',
-    summary: 'A system where people choose their leaders by voting.',
-    explanation: 'Democracy comes from Greek words meaning "rule by the people." Instead of one person making all the rules (like a king), everyone gets a say. People vote for representatives who they think will make the best decisions for the whole community. It\'s like a giant team where everyone helps decide the game plan.',
-    example: 'If your class is deciding which movie to watch and everyone votes, and the movie with the most votes wins—that is a small version of democracy in action!',
-    icon: 'Users',
+    id: 'algebra',
+    title: 'Algebra',
+    category: 'Math',
+    summary: 'A type of math where letters are used to represent unknown numbers.',
+    explanation: 'Algebra is like a math puzzle. Instead of just adding numbers, we use letters (like "x" or "y") to stand for a number we don\'t know yet. The goal is to follow rules to "solve for x" and find out what that mystery number is.',
+    example: 'If you have a mystery box and you know that "Box + 5 = 12", you can use algebra to figure out that the box must have 7 inside. In algebra, we would write that as "x + 5 = 12".',
+    icon: 'Variable',
     difficulty: 'Medium'
   }
 ];
